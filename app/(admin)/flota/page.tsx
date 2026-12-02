@@ -49,6 +49,7 @@ export default async function FlotaPage({
             <th>Conductor asignado</th>
             <th>Odómetro</th>
             <th>GPS</th>
+            <th>Teléfono del equipo</th>
             <th>Estado</th>
           </tr>
         </thead>
@@ -71,11 +72,12 @@ export default async function FlotaPage({
                   <StatusBadge value={v.traccarDevice.connectionStatus} />
                 )}
               </td>
+              <td style={{ whiteSpace: "nowrap" }}>{v.traccarDevice?.phone ?? <span className="muted">—</span>}</td>
               <td><StatusBadge value={v.status} /></td>
             </tr>
           ))}
           {vehicles.length === 0 && (
-            <tr><td colSpan={7} className="muted">No hay vehículos en su alcance.</td></tr>
+            <tr><td colSpan={8} className="muted">No hay vehículos en su alcance.</td></tr>
           )}
         </tbody>
       </table>
