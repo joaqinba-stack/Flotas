@@ -66,6 +66,7 @@ export default async function PanelPage() {
               <th>Modelo</th>
               <th>Estado</th>
               <th>GPS</th>
+              <th>Teléfono del equipo</th>
             </tr>
           </thead>
           <tbody>
@@ -83,6 +84,7 @@ export default async function PanelPage() {
                 <td>
                   <StatusBadge value={v.traccarDevice?.connectionStatus ?? "UNKNOWN"} />
                 </td>
+                <td className="text-muted">{v.traccarDevice?.phone ?? "—"}</td>
               </tr>
             ))}
           </tbody>

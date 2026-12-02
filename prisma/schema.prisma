@@ -209,6 +209,8 @@ model TraccarDevice {
   traccarId                 Int?                   @unique
   uniqueId                  String                 @unique
   name                      String
+  // Número de la SIM del equipo: se replica en el campo `phone` de Traccar.
+  phone                     String?
   monitoringIntervalSeconds Int                    @default(60)
   connectionStatus          DeviceConnectionStatus @default(UNKNOWN)
   lastSeenAt                DateTime?

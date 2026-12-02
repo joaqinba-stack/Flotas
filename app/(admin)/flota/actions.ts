@@ -7,7 +7,7 @@ import {
   vehicleInputSchema,
   vehicleStatusChangeSchema,
   assignDriverSchema,
-  deviceInputSchema,
+  vehicleDeviceInputSchema,
 } from "@/lib/validation/inputs";
 import {
   createVehicle,
@@ -67,7 +67,7 @@ export async function provisionDeviceAction(vehicleId: string, formData: FormDat
   return runFormAction(
     { errorPath: `/flota/${vehicleId}`, revalidate: [`/flota/${vehicleId}`] },
     async () => {
-      const input = deviceInputSchema.parse(formDataToObject(formData));
+      const input = vehicleDeviceInputSchema.parse(formDataToObject(formData));
       const { syncWarning } = await provisionDevice(session, vehicleId, input);
       return { path: `/flota/${vehicleId}`, warning: syncWarning };
     },
@@ -80,7 +80,7 @@ export async function updateDeviceAction(vehicleId: string, deviceId: string, fo
     { errorPath: `/flota/${vehicleId}`, revalidate: [`/flota/${vehicleId}`] },
     async () => {
       const raw = formDataToObject(formData);
-      const input = deviceInputSchema.omit({ uniqueId: true }).parse(raw);
+      const input = vehicleDeviceInputSchema.omit({ uniqueId: true }).parse(raw);
       const { syncWarning } = await updateDevice(session, deviceId, input);
       return { path: `/flota/${vehicleId}`, warning: syncWarning };
     },

@@ -69,12 +69,15 @@ async function traccarFetch(path: string, init?: RequestInit): Promise<Response>
 }
 
 export const traccarClient = {
-  async createDevice(input: { name: string; uniqueId: string }): Promise<TraccarDeviceRemote> {
+  async createDevice(input: { name: string; uniqueId: string; phone?: string | null }): Promise<TraccarDeviceRemote> {
     const res = await traccarFetch("/devices", { method: "POST", body: JSON.stringify(input) });
     return res.json();
   },
 
-  async updateDevice(id: number, input: { name: string; uniqueId: string }): Promise<TraccarDeviceRemote> {
+  async updateDevice(
+    id: number,
+    input: { name: string; uniqueId: string; phone?: string | null },
+  ): Promise<TraccarDeviceRemote> {
     const res = await traccarFetch(`/devices/${id}`, {
       method: "PUT",
       body: JSON.stringify({ id, ...input }),

@@ -14,7 +14,7 @@ function requireManager(session: SessionUser) {
 export async function provisionDevice(
   session: SessionUser,
   vehicleId: string,
-  input: { uniqueId: string; name: string; monitoringIntervalSeconds: number },
+  input: { uniqueId: string; name: string; phone?: string | null; monitoringIntervalSeconds: number },
 ) {
   requireManager(session);
   const vehicle = await getVehicle(session, vehicleId);
@@ -25,7 +25,11 @@ export async function provisionDevice(
   let traccarId: number | null = null;
   let syncWarning: string | null = null;
   try {
-    const remote = await traccarClient.createDevice({ name: input.name, uniqueId: input.uniqueId });
+    const remote = await traccarClient.createDevice({
+      name: input.name,
+      uniqueId: input.uniqueId,
+      phone: input.phone ?? null,
+    });
     traccarId = remote.id;
   } catch (err) {
     if (!(err instanceof TraccarUnavailableError)) throw err;
@@ -41,6 +45,7 @@ export async function provisionDevice(
       traccarId,
       uniqueId: input.uniqueId,
       name: input.name,
+      phone: input.phone ?? null,
       monitoringIntervalSeconds: input.monitoringIntervalSeconds,
     },
   });
@@ -50,7 +55,7 @@ export async function provisionDevice(
 export async function updateDevice(
   session: SessionUser,
   deviceId: string,
-  input: { name: string; monitoringIntervalSeconds: number },
+  input: { name: string; phone?: string | null; monitoringIntervalSeconds: number },
 ) {
   requireManager(session);
   const device = await prisma.traccarDevice.findUnique({ where: { id: deviceId }, include: { vehicle: true } });
@@ -64,7 +69,11 @@ export async function updateDevice(
       "se creará con estos datos cuando el worker logre sincronizarlo.";
   } else {
     try {
-      await traccarClient.updateDevice(device.traccarId, { name: input.name, uniqueId: device.uniqueId });
+      await traccarClient.updateDevice(device.traccarId, {
+        name: input.name,
+        uniqueId: device.uniqueId,
+        phone: input.phone ?? null,
+      });
     } catch (err) {
       if (!(err instanceof TraccarUnavailableError)) throw err;
       console.warn(`[traccar] no disponible al actualizar ${device.uniqueId}`);
@@ -117,7 +126,11 @@ export async function systemSyncPendingDevices() {
   const pending = await prisma.traccarDevice.findMany({ where: { traccarId: null } });
   for (const device of pending) {
     try {
-      const remote = await traccarClient.createDevice({ name: device.name, uniqueId: device.uniqueId });
+      const remote = await traccarClient.createDevice({
+        name: device.name,
+        uniqueId: device.uniqueId,
+        phone: device.phone,
+      });
       await prisma.traccarDevice.update({ where: { id: device.id }, data: { traccarId: remote.id } });
     } catch (err) {
       if (!(err instanceof TraccarUnavailableError)) throw err;

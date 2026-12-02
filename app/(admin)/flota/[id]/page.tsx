@@ -105,6 +105,7 @@ export default async function VehiculoDetallePage({
           <>
             <dl className="detail-grid">
               <div><dt>Identificador (IMEI)</dt><dd className="mono">{device.uniqueId}</dd></div>
+              <div><dt>Teléfono (SIM)</dt><dd>{device.phone ?? "—"}</dd></div>
               <div><dt>Estado de conexión</dt><dd><StatusBadge value={device.connectionStatus} /></dd></div>
               <div><dt>Última señal</dt><dd>{fmtDateTime(device.lastSeenAt)}</dd></div>
               <div>
@@ -126,6 +127,10 @@ export default async function VehiculoDetallePage({
               <div className="field">
                 <label htmlFor="name">Nombre</label>
                 <input id="name" name="name" required defaultValue={device.name} />
+              </div>
+              <div className="field">
+                <label htmlFor="phone">Teléfono (SIM)</label>
+                <input id="phone" name="phone" type="tel" placeholder="+595…" defaultValue={device.phone ?? ""} />
               </div>
               <div className="field">
                 <label htmlFor="monitoringIntervalSeconds">Intervalo de monitoreo (s)</label>
@@ -152,6 +157,10 @@ export default async function VehiculoDetallePage({
             <div className="field">
               <label htmlFor="name">Nombre</label>
               <input id="name" name="name" required defaultValue={vehicle.plate} />
+            </div>
+            <div className="field">
+              <label htmlFor="phone">Teléfono (SIM)</label>
+              <input id="phone" name="phone" type="tel" placeholder="+595…" />
             </div>
             <div className="field">
               <label htmlFor="monitoringIntervalSeconds">Intervalo (s)</label>

@@ -55,7 +55,7 @@ export async function listVehicles(
     include: {
       orgUnit: { select: { id: true, name: true } },
       currentDriver: { select: { id: true, firstName: true, lastName: true } },
-      traccarDevice: { select: { id: true, uniqueId: true, connectionStatus: true, traccarId: true } },
+      traccarDevice: { select: { id: true, uniqueId: true, phone: true, connectionStatus: true, traccarId: true } },
     },
   });
 }

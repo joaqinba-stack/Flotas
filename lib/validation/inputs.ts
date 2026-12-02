@@ -71,6 +71,13 @@ export const deviceInputSchema = z.object({
   monitoringIntervalSeconds: z.coerce.number().int().min(10).max(3600),
 });
 
+// Solo el equipo de un vehículo lleva teléfono (la SIM del GPS). Va en un
+// schema aparte porque deviceInputSchema también lo usan los celulares de
+// conductor, cuya tabla no tiene esa columna.
+export const vehicleDeviceInputSchema = deviceInputSchema.extend({
+  phone: optionalString,
+});
+
 export const fuelLoadInputSchema = z.object({
   vehicleId: z.string().min(1),
   jornadaId: z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? null : v), z.string().nullable()),
