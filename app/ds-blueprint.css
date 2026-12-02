@@ -11,25 +11,31 @@
   --color-bg: #f2f2f3;
   --color-surface: #e9e9ea;
   --color-text: #1d1f20;
-  --color-accent: #5980a6;
+  /* Acento Netsun. El "accent" del sistema se usa como color de texto de links
+     sobre fondo claro, por eso es el ámbar oscuro y no el amarillo de marca;
+     el amarillo puro (--color-brand) queda para rellenos sobre negro. */
+  --color-accent: #8a5f00;
+  --color-brand: #fcc02d;
   --color-divider: color-mix(in srgb, #1d1f20 16%, transparent);
 
   --color-neutral-100: #f5f5f8;
   --color-neutral-800: #424244;
 
-  --color-accent-100: #eef6ff;
-  --color-accent-200: #d6ebff;
-  --color-accent-300: #b5d9fd;
-  --color-accent-600: #597ea3;
-  --color-accent-700: #416180;
-  --color-accent-800: #2c455d;
-  --color-accent-900: #1d2d3d;
+  /* 100-300 los usa el sidebar como texto sobre negro y los badges como fondo
+     claro; 800-900 son los negros de la marca (#252525 / #1C1C1C). */
+  --color-accent-100: #fdf0cc;
+  --color-accent-200: #e6e6e6;
+  --color-accent-300: #b8b8b8;
+  --color-accent-600: #b07a00;
+  --color-accent-700: #8a5f00;
+  --color-accent-800: #2c2c2c;
+  --color-accent-900: #1c1c1c;
 
   /* Las familias las inyecta next/font desde app/layout.tsx. El fallback
      importa: si la descarga de Google Fonts falla en build, el sistema sigue
      legible en vez de caer a serif. */
-  --font-heading: var(--font-barlow-condensed), "Barlow Condensed", system-ui, sans-serif;
-  --font-body: var(--font-barlow), "Barlow", system-ui, sans-serif;
+  --font-heading: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-body: var(--font-inter), Inter, system-ui, sans-serif;
 
   --space-2: 6.8px;
   --space-3: 10.2px;
@@ -110,8 +116,8 @@
   border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
 }
 .ds .table tbody tr:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
-/* Sin esto los links de la tabla se quedan con el azul de globals.css, que
-   desentona con el gris azulado del sistema. */
+/* Los links de tabla toman el acento del sistema y no el --link de
+   globals.css, para que sigan al design system si cambia la paleta. */
 .ds .table a { color: var(--color-accent); text-decoration: none; }
 .ds .table a:hover { text-decoration: underline; }
 
@@ -173,22 +179,21 @@
   margin-bottom: 8px;
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 22px;
-  letter-spacing: 0.02em;
+  font-size: 18px;
+  letter-spacing: 0.12em;
   color: #fff;
   text-decoration: none;
 }
 .ds.sidebar .brand:hover { color: #fff; text-decoration: none; }
 .ds.sidebar .brand:hover .brand-logo { opacity: 0.85; }
-/* El logo institucional tiene fondo transparente y letra gris oscura, ilegible
-   sobre el panel oscuro: va sobre una placa blanca. */
+/* El logo de Netsun ya viene con letra blanca y sol amarillo, pensado para
+   fondo negro: va directo sobre el panel, sin placa. Es apaisado (304x70), así
+   que la marca se apila: logo arriba, nombre del producto abajo. */
+.ds.sidebar .brand { flex-direction: column; align-items: flex-start; gap: 10px; }
 .ds.sidebar .brand-logo {
-  width: 40px;
+  width: 160px;
   height: auto;
   flex-shrink: 0;
-  background: #fff;
-  border-radius: 4px;
-  padding: 3px;
 }
 .ds.sidebar .brand small {
   display: block;
@@ -198,7 +203,7 @@
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-accent-300);
+  color: var(--color-brand);
 }
 
 /* Cabecera de sección: es un <button> porque pliega y despliega, pero tiene
@@ -239,9 +244,9 @@
 }
 .ds.sidebar nav a:hover { background: var(--color-accent-800); color: #fff; }
 .ds.sidebar nav a[aria-current="page"] {
-  background: var(--color-accent);
+  background: var(--color-brand);
   color: var(--color-accent-900);
-  font-weight: 500;
+  font-weight: 600;
 }
 .ds.sidebar .session-box {
   border-top: 1px solid color-mix(in srgb, #fff 12%, transparent);

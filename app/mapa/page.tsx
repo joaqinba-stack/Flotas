@@ -8,7 +8,7 @@ export default async function MapaPage() {
     <div>
       <h1>Mapa en vivo</h1>
       <p className="muted">
-        Últimas posiciones de la flota dentro de su alcance. Azul: dispositivo en línea; rojo:
+        Últimas posiciones de la flota dentro de su alcance. Amarillo: dispositivo en línea; rojo:
         desconectado. Actualiza cada 5 segundos.
       </p>
       <LiveMap />

@@ -32,9 +32,12 @@ export default async function LoginPage({
   const params = await searchParams;
   return (
     <div className="login-wrap">
+      {/* eslint-disable-next-line @next/next/no-img-element -- estático en
+          public/, no necesita la optimización ni el runtime de next/image */}
+      <img className="login-logo" src="/logo-netsun.png" alt="Netsun" width={220} height={51} />
       <div className="login-card">
         <h1>Plataforma Flotas</h1>
-        <p className="muted">Gestión integral del parque automotor institucional</p>
+        <p className="muted">Gestión y monitoreo de tu flota vehicular</p>
         {params.error && <p className="alert-error">Credenciales inválidas o usuario inactivo.</p>}
         {params.sesion === "vencida" && (
           <p className="alert-error">Tu sesión ya no es válida. Ingresá de nuevo.</p>

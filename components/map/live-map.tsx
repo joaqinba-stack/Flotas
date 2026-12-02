@@ -74,13 +74,13 @@ export function LiveMap() {
           const existing = vehicleMarkers.get(p.vehicleId);
           if (existing) {
             existing.setLatLng([p.latitude, p.longitude]);
-            existing.setStyle({ color: online ? "#1a5fb4" : "#c01c28" });
+            existing.setStyle({ color: online ? "#d99a00" : "#c01c28" });
             existing.setPopupContent(popup);
           } else {
             const marker = L.circleMarker([p.latitude, p.longitude], {
               radius: 8,
               weight: 2,
-              color: online ? "#1a5fb4" : "#c01c28",
+              color: online ? "#d99a00" : "#c01c28",
               fillColor: "#ffffff",
               fillOpacity: 0.9,
             }).addTo(map);

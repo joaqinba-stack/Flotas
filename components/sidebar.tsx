@@ -124,14 +124,14 @@ export function Sidebar({ session }: { session: SessionUser }) {
             public/, no necesita la optimización ni el runtime de next/image */}
         <img
           className="brand-logo"
-          src="/Logo-conatel.png"
-          alt="CONATEL — Comisión Nacional de Telecomunicaciones"
-          width={40}
-          height={34}
+          src="/logo-netsun.png"
+          alt="Netsun"
+          width={160}
+          height={37}
         />
         <span className="brand-text">
           FLOTAS
-          <small>Parque automotor institucional</small>
+          <small>Gestión de flota</small>
         </span>
       </Link>
       <SidebarNav sections={sections} />

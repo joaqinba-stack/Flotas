@@ -4,8 +4,17 @@
   --border: #d8dee5;
   --text: #1c2733;
   --text-muted: #5b6b7b;
-  --primary: #1a5fb4;
-  --primary-hover: #14528f;
+  /* Paleta de Netsun (netsun.com.py): amarillo #FCC02D sobre negro #1C1C1C.
+     El amarillo no aguanta texto blanco encima ni sirve como color de texto
+     sobre blanco (contraste ~1.6:1), así que se separa en dos roles: --primary
+     para rellenos (botones, chips activos) con --on-primary oscuro, y --link,
+     un ámbar oscuro que sí se lee sobre fondo claro. */
+  --primary: #fcc02d;
+  --primary-hover: #e9aa12;
+  --on-primary: #1c1c1c;
+  --link: #8a5f00;
+  --ink: #1c1c1c;
+  --ink-2: #252525;
   --danger: #c01c28;
   --warning: #a86500;
   --success: #26732d;
@@ -16,14 +25,14 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--text);
   font-size: 14px;
   line-height: 1.5;
 }
 
-a { color: var(--primary); text-decoration: none; }
+a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 h1 { font-size: 22px; margin: 0 0 16px; }
@@ -35,8 +44,8 @@ h3 { font-size: 15px; margin: 16px 0 8px; }
 .sidebar {
   width: 220px;
   flex-shrink: 0;
-  background: #14212e;
-  color: #cbd7e2;
+  background: var(--ink);
+  color: #c3c3c3;
   padding: 16px 0;
   display: flex;
   flex-direction: column;
@@ -53,22 +62,22 @@ h3 { font-size: 15px; margin: 16px 0 8px; }
   font-weight: 700;
   font-size: 16px;
   padding: 0 16px 14px;
-  border-bottom: 1px solid #24384c;
+  border-bottom: 1px solid #333;
   margin-bottom: 10px;
   text-decoration: none;
 }
-.sidebar .brand-logo { width: 36px; height: auto; flex-shrink: 0; background: #fff; border-radius: 4px; padding: 3px; }
-.sidebar .brand small { display: block; font-weight: 400; font-size: 11px; color: #7e93a8; }
+.sidebar .brand-logo { width: 150px; height: auto; flex-shrink: 0; }
+.sidebar .brand small { display: block; font-weight: 400; font-size: 11px; color: #9a9a9a; }
 .sidebar nav { display: flex; flex-direction: column; flex: 1; }
 .sidebar nav a {
   /* Los links viven dentro del div de cada sección: sin display block quedan
      inline, fluyen en fila y desbordan el panel. */
   display: block;
-  color: #93a7ba;
+  color: #b5b5b5;
   padding: 7px 16px 7px 24px;
   font-size: 12px;
 }
-.sidebar nav a:hover { background: #1d3040; text-decoration: none; color: #fff; }
+.sidebar nav a:hover { background: var(--ink-2); text-decoration: none; color: #fff; }
 /* El rótulo de sección pesa más que sus links: es el título del grupo. */
 .sidebar .nav-section {
   font-size: 14px;
@@ -79,12 +88,12 @@ h3 { font-size: 15px; margin: 16px 0 8px; }
   padding: 14px 16px 4px;
 }
 .sidebar .session-box {
-  border-top: 1px solid #24384c;
+  border-top: 1px solid #333;
   padding: 12px 16px 0;
   font-size: 12px;
-  color: #93a7ba;
+  color: #b5b5b5;
 }
-.sidebar .session-box strong { color: #e2ebf3; display: block; }
+.sidebar .session-box strong { color: #fff; display: block; }
 
 /* min-width: 0 evita que contenido ancho (tablas, mapa) infle el flex item y
    empuje botones/paneles por fuera del sidebar. */
@@ -117,9 +126,9 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--border);
   font-size: 13px;
 }
-table.data th { background: #eef2f6; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+table.data th { background: #f4f4f2; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
 table.data tr:last-child td { border-bottom: none; }
-table.data tr:hover td { background: #f7fafc; }
+table.data tr:hover td { background: #fbf8ef; }
 
 .badge {
   display: inline-block;
@@ -134,7 +143,7 @@ table.data tr:hover td { background: #f7fafc; }
 .badge.green { background: #d9efdb; color: var(--success); }
 .badge.red { background: #f7dcde; color: var(--danger); }
 .badge.yellow { background: #f7ecd4; color: var(--warning); }
-.badge.blue { background: #dbe8f7; color: var(--primary); }
+.badge.blue { background: #fdf0cc; color: #6b4a00; }
 .badge.gray { background: #e3e8ee; color: var(--text-muted); }
 
 form.stack { display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
@@ -148,8 +157,8 @@ form.stack { display: flex; flex-direction: column; gap: 12px; max-width: 560px;
   background: #fff;
 }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: 2px solid #9dc0e8;
-  border-color: var(--primary);
+  outline: 2px solid #fde3a0;
+  border-color: var(--primary-hover);
 }
 .form-row { display: flex; gap: 12px; }
 .form-row .field { flex: 1; }
@@ -160,15 +169,15 @@ form.stack { display: flex; flex-direction: column; gap: 12px; max-width: 560px;
   border-radius: var(--radius);
   border: 1px solid var(--primary);
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 .btn:hover { background: var(--primary-hover); text-decoration: none; }
-.btn.secondary { background: #fff; color: var(--primary); }
-.btn.secondary:hover { background: #eef4fb; }
-.btn.danger { background: var(--danger); border-color: var(--danger); }
+.btn.secondary { background: #fff; color: var(--ink); }
+.btn.secondary:hover { background: #fdf6e3; }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
 .btn.small { padding: 3px 10px; font-size: 12px; font-weight: 500; }
 
 .alert-error {
@@ -218,8 +227,11 @@ form.stack { display: flex; flex-direction: column; gap: 12px; max-width: 560px;
 .stat .value { font-size: 24px; font-weight: 700; }
 .stat .label { font-size: 12px; color: var(--text-muted); }
 
-.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-.login-card { width: 360px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px; }
+/* El logo de Netsun tiene letra blanca: el login va sobre el negro de la marca
+   y la tarjeta blanca queda abajo del logo. */
+.login-wrap { min-height: 100vh; display: flex; flex-direction: column; gap: 24px; align-items: center; justify-content: center; background: var(--ink); padding: 16px; }
+.login-logo { width: 220px; height: auto; }
+.login-card { width: 360px; max-width: 100%; border-top: 3px solid var(--primary); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px; }
 .login-card h1 { font-size: 20px; }
 
 .tree { list-style: none; padding-left: 0; }
@@ -267,11 +279,11 @@ form.stack { display: flex; flex-direction: column; gap: 12px; max-width: 560px;
   font-size: 13px;
   line-height: 1;
 }
-.pagination-links a:hover { background: #eef4fb; text-decoration: none; }
+.pagination-links a:hover { background: #fdf6e3; text-decoration: none; }
 .pagination-links .current {
   background: var(--primary);
   border-color: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   font-weight: 600;
 }
 /* Los extremos deshabilitados quedan visibles pero apagados: sacarlos haría

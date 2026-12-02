@@ -88,7 +88,9 @@ cargan, y los conteos de datos siguen donde estaban.
 
 ## Convenciones del producto
 
-Es un despliegue paraguayo (CONATEL):
+Es un despliegue paraguayo para el cliente **Netsun** (antes CONATEL). La marca
+—logo, amarillo `#FCC02D` sobre negro `#1C1C1C`, tipografía Inter— sale de
+netsun.com.py y vive en `app/globals.css`, `app/ds-blueprint.css` y `public/`.
 
 - **Cédula**, no "DNI". RUC, no CUIT. Teléfonos `+595`. Mapas centrados en Asunción.
 - Zona horaria de visualización: `America/Asuncion`, y el servidor del VPS corre en

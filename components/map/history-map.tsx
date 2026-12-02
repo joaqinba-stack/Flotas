@@ -23,7 +23,9 @@ export type HistoryTrack = {
   points: HistoryPoint[];
 };
 
-const TRACE_COLOR = "#1a5fb4";
+// Ámbar oscuro de la paleta Netsun: el amarillo de marca puro casi no se ve
+// sobre las calles claras del mapa base.
+const TRACE_COLOR = "#d99a00";
 // Por encima de esto no se dibujan los puntos sueltos: la línea sola alcanza y
 // el hover sigue funcionando igual, porque no depende de los marcadores.
 const DOT_LIMIT = 2000;
