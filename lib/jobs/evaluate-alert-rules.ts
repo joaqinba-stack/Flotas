@@ -13,6 +13,7 @@ import {
 } from "@/lib/validation/alert-rules";
 import { raiseAlert } from "@/lib/jobs/raise-alert";
 import { resolveDisconnectionAlert } from "@/lib/jobs/resolve-disconnection";
+import { resolveMovementAlert } from "@/lib/jobs/resolve-movement";
 import { fmtDateTime } from "@/lib/format";
 
 function speedLimitKmh(): number {
@@ -27,7 +28,8 @@ export async function evaluateAlertRules() {
   const now = new Date();
 
   for (const device of devices) {
-    if (isDeviceDisconnected(device.lastSeenAt, device.monitoringIntervalSeconds, now)) {
+    const disconnected = isDeviceDisconnected(device.lastSeenAt, device.monitoringIntervalSeconds, now);
+    if (disconnected) {
       await raiseAlert({
         type: AlertType.DEVICE_DISCONNECTED,
         severity: AlertSeverity.WARNING,
@@ -49,6 +51,12 @@ export async function evaluateAlertRules() {
       // cierra bloquearía la próxima desconexión de esa unidad.
       await resolveDisconnectionAlert(device.vehicleId, device.lastSeenAt ?? now);
     }
+
+    // Sin señal, la última posición es una foto vieja: evaluarla como si fuera
+    // el estado actual hacía que un equipo caído con la ignición encendida en
+    // su último reporte "se moviera sin jornada" en cada pasada del motor. Lo
+    // único que corresponde informar de un equipo caído es la desconexión.
+    if (disconnected) continue;
 
     const [latest, previous] = await systemLatestTwoPositions(device.vehicleId);
     if (!latest) continue;
@@ -78,8 +86,13 @@ export async function evaluateAlertRules() {
         vehicleId: device.vehicleId,
         positionId: latest.id,
         message: "Movimiento detectado sin jornada operativa activa",
+        // Marca las alertas del esquema por episodio: resolveMovementAlert
+        // solo cierra estas, no el backlog anterior.
+        details: { episode: true },
         occurredAt: latest.recordedAt,
       });
+    } else {
+      await resolveMovementAlert(device.vehicleId, latest.recordedAt);
     }
 
     const geofences = await systemActiveGeofencesForVehicle(device.vehicleId);

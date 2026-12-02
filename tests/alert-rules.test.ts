@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  buildMovementEndOutcome,
   isSpeeding,
   isDeviceDisconnected,
   isUnauthorizedMovement,
@@ -46,7 +47,6 @@ describe("isPersistentAlertType", () => {
     expect(isPersistentAlertType(AlertType.SPEEDING)).toBe(false);
     expect(isPersistentAlertType(AlertType.GEOFENCE_ENTER)).toBe(false);
     expect(isPersistentAlertType(AlertType.GEOFENCE_EXIT)).toBe(false);
-    expect(isPersistentAlertType(AlertType.UNAUTHORIZED_MOVEMENT)).toBe(false);
   });
 });
 
@@ -137,5 +137,30 @@ describe("pointInPolygon", () => {
 
   it("detecta un punto fuera del polígono", () => {
     expect(pointInPolygon([-34.50, -58.30], square)).toBe(false);
+  });
+});
+
+describe("UNAUTHORIZED_MOVEMENT por episodio", () => {
+  it("es un tipo persistente: no se deduplica por ventana", () => {
+    expect(isPersistentAlertType(AlertType.UNAUTHORIZED_MOVEMENT)).toBe(true);
+  });
+
+  it("el cierre agrega cuándo terminó y cuánto duró", () => {
+    const out = buildMovementEndOutcome({
+      message: "Movimiento detectado sin jornada operativa activa",
+      startedAt: new Date("2026-12-02T12:00:00Z"),
+      endedAt: new Date("2026-12-02T12:45:00Z"),
+    });
+    expect(out.durationMs).toBe(45 * 60_000);
+    expect(out.message).toMatch(/^Movimiento detectado sin jornada operativa activa — terminó el .+ tras 45 min$/);
+  });
+
+  it("una duración negativa por relojes corridos queda en cero", () => {
+    const out = buildMovementEndOutcome({
+      message: "m",
+      startedAt: new Date("2026-12-02T12:10:00Z"),
+      endedAt: new Date("2026-12-02T12:00:00Z"),
+    });
+    expect(out.durationMs).toBe(0);
   });
 });

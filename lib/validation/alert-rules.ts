@@ -34,7 +34,16 @@ export function isDeviceDisconnected(
 // VPS quedaron 1.133 alertas para 9 cortes reales (AMINCITO 670 por 2 cortes,
 // ROQUE 463 por 7). SPEEDING o las geocercas sí son hechos puntuales —ahí la
 // ventana es lo correcto y se mantiene.
-const PERSISTENT_ALERT_TYPES: readonly string[] = [AlertType.DEVICE_DISCONNECTED];
+//
+// UNAUTHORIZED_MOVEMENT también es una condición: el vehículo anda sin jornada
+// mientras anda. Con la ventana de 15 min generaba una alerta nueva por cada
+// pasada del motor apenas el occurredAt (la hora de la posición) quedaba atrás,
+// y con una posición congelada eso es cada 30 s: 249.586 alertas sobre 79
+// posiciones de ROQUE (hoy MÓVIL 1), ~2.880 por día y dos emails por alerta.
+const PERSISTENT_ALERT_TYPES: readonly string[] = [
+  AlertType.DEVICE_DISCONNECTED,
+  AlertType.UNAUTHORIZED_MOVEMENT,
+];
 
 export function isPersistentAlertType(type: AlertType): boolean {
   return PERSISTENT_ALERT_TYPES.includes(type);
@@ -70,6 +79,22 @@ export function buildReconnectionOutcome(input: {
     message: `${input.message} — señal restablecida el ${fmtDateTime(input.reconnectedAt)} tras ${outageLabel} sin señal`,
     outageMs,
     outageLabel,
+  };
+}
+
+// Texto de cierre de un episodio de movimiento sin jornada: se agrega al
+// mensaje original para que la alerta cerrada cuente cuánto duró.
+export function buildMovementEndOutcome(input: {
+  message: string;
+  startedAt: Date;
+  endedAt: Date;
+}): { message: string; durationMs: number; durationLabel: string } {
+  const durationMs = Math.max(0, input.endedAt.getTime() - input.startedAt.getTime());
+  const durationLabel = fmtOutage(durationMs);
+  return {
+    message: `${input.message} — terminó el ${fmtDateTime(input.endedAt)} tras ${durationLabel}`,
+    durationMs,
+    durationLabel,
   };
 }
 
